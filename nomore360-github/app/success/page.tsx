@@ -1,0 +1,2 @@
+import Link from 'next/link';
+export default function Success(){return <main className="mx-auto max-w-2xl px-6 py-20 text-center"><h1 className="text-5xl font-black text-navy">Welcome to Weight No More</h1><p className="mt-4 text-slate-700">Your enrollment is confirmed. Complete onboarding and start your portal.</p><Link className="mt-8 inline-flex rounded-full bg-teal px-6 py-3 font-bold text-white" href="/dashboard">Go to Dashboard</Link></main>}

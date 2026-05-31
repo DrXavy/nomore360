@@ -1,0 +1,2 @@
+import Link from 'next/link';
+export default function Cancel(){return <main className="mx-auto max-w-2xl px-6 py-20 text-center"><h1 className="text-5xl font-black text-navy">Checkout canceled</h1><p className="mt-4 text-slate-700">No worries. Your information has not been lost.</p><Link className="mt-8 inline-flex rounded-full bg-teal px-6 py-3 font-bold text-white" href="/pricing">Return to Plans</Link></main>}

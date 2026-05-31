@@ -1,0 +1,1 @@
+export default function Terms(){return <main className="mx-auto max-w-3xl px-6 py-12"><h1 className="text-4xl font-black text-navy">Terms & Conditions</h1><p className="mt-4">Replace this placeholder with attorney-reviewed terms before launch.</p></main>}

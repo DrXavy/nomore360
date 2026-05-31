@@ -1,0 +1,4 @@
+import { NextResponse } from 'next/server';
+import { stripe } from '@/lib/stripe';
+const priceMap: Record<string,string|undefined> = { premium: process.env.STRIPE_PREMIUM_PRICE_ID, starter: process.env.STRIPE_STARTER_PRICE_ID, core: process.env.STRIPE_CORE_PRICE_ID, vip: process.env.STRIPE_VIP_PRICE_ID };
+export async function POST(req:Request){ try{ const {plan}=await req.json(); const price=priceMap[plan]; if(!price) return NextResponse.json({error:`Missing Stripe price id for ${plan}`},{status:400}); const site=process.env.NEXT_PUBLIC_SITE_URL||'http://localhost:3000'; const session=await stripe.checkout.sessions.create({mode:plan==='premium'?'subscription':'payment',line_items:[{price,quantity:1}],success_url:`${site}/success?session_id={CHECKOUT_SESSION_ID}`,cancel_url:`${site}/cancel`,allow_promotion_codes:true}); return NextResponse.json({url:session.url}); }catch(e:any){return NextResponse.json({error:e.message},{status:500})}}

@@ -1,0 +1,5 @@
+import { NextResponse } from 'next/server';
+import OpenAI from 'openai';
+import { weeklySummaryPrompt } from '@/lib/ai/prompts';
+function fallback(){return {clientSummary:'You completed your weekly reflection. Focus on one controllable behavior next week instead of trying to change everything at once.',coachSummary:'Review adherence, hunger, energy and support request.',suggestedFocus:'Protein consistency and one planned movement habit',suggestedCoachResponse:'Great job checking in. Let’s simplify the next step and focus on consistency.',redFlags:[]}}
+export async function POST(req:Request){ const input=await req.json(); if(!process.env.OPENAI_API_KEY) return NextResponse.json(fallback()); try{ const client=new OpenAI({apiKey:process.env.OPENAI_API_KEY}); const c=await client.chat.completions.create({model:'gpt-4o-mini',messages:[{role:'user',content:weeklySummaryPrompt(input)}],response_format:{type:'json_object'}}); return NextResponse.json(JSON.parse(c.choices[0].message.content||'{}')); }catch{return NextResponse.json(fallback())}}
